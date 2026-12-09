@@ -1,10 +1,45 @@
-{"updated":"2026-12-09","items":[
-{"title":"מסלול שוברים לאימון מודלים גדולים: נביוס","date":"2026-10-19","link":"https://innovationisrael.org.il/kol_kore/vouchers-nebius-rd-labs/"},
-{"title":"קול קורא להקמת והנגשת אתרי הרצה לתעשייה","date":"2026-06-25","link":"https://innovationisrael.org.il/kol_kore/tech-pilot-sites/"},
-{"title":"קול קורא למאיץ פיילוטים טכנולוגיים בגרמניה בתחומי האנרגיה","date":"2026-11-16","link":"https://innovationisrael.org.il/kol_kore/germany-energy-tech-accelerator/"},
-{"title":"מסלול שוברים לשירותי גישה לחלל: אקסס2ספייס","date":"2026-11-23","link":"https://innovationisrael.org.il/kol_kore/vouchers-xs2space-rd-labs/"},
-{"title":"מסלול מתן שוברים לשימוש במעבדות מו״פ או מאגרי מידע (אקדמיה) – קרן המו\"פ","date":"2026-02-27","link":"https://innovationisrael.org.il/kol_kore/usage-vouchers-rnd-research/"},
-{"title":"קול קורא לשת\"פ עם שותפים ביפן","date":"2025-10-15","link":"https://innovationisrael.org.il/kol_kore/israel-nedo-japan/"},
-{"title":"קול קורא לקרן מופ\"ת – מסלול מעבר מפיתוח לייצור","date":"2026-04-27","link":"https://innovationisrael.org.il/kol_kore/rnd-to-manufacturing-2026/"},
-{"title":"אתגר תנופה: טכנולוגיות פורצות דרך – ביו-מחשוב (Bio-Computing)","date":"2026-11-29","link":"https://innovationisrael.org.il/kol_kore/bio-computing-challange/"}
-]}
+{
+ "updated": "2026-12-09",
+ "items": [
+  {
+   "title": "אתגר תנופה: טכנולוגיות פורצות דרך – ביו-מחשוב (Bio-Computing)",
+   "date": "2026-11-29",
+   "link": "https://innovationisrael.org.il/kol_kore/bio-computing-challange/"
+  },
+  {
+   "title": "מסלול שוברים לשירותי גישה לחלל: אקסס2ספייס",
+   "date": "2026-11-23",
+   "link": "https://innovationisrael.org.il/kol_kore/vouchers-xs2space-rd-labs/"
+  },
+  {
+   "title": "קול קורא למאיץ פיילוטים טכנולוגיים בגרמניה בתחומי האנרגיה",
+   "date": "2026-11-16",
+   "link": "https://innovationisrael.org.il/kol_kore/germany-energy-tech-accelerator/"
+  },
+  {
+   "title": "מסלול שוברים לאימון מודלים גדולים: נביוס",
+   "date": "2026-10-19",
+   "link": "https://innovationisrael.org.il/kol_kore/vouchers-nebius-rd-labs/"
+  },
+  {
+   "title": "קול קורא להקמת והנגשת אתרי הרצה לתעשייה",
+   "date": "2026-06-25",
+   "link": "https://innovationisrael.org.il/kol_kore/tech-pilot-sites/"
+  },
+  {
+   "title": "קול קורא לקרן מופ\"ת – מסלול מעבר מפיתוח לייצור",
+   "date": "2026-04-27",
+   "link": "https://innovationisrael.org.il/kol_kore/rnd-to-manufacturing-2026/"
+  },
+  {
+   "title": "מסלול מתן שוברים לשימוש במעבדות מו״פ או מאגרי מידע (אקדמיה) – קרן המו\"פ",
+   "date": "2026-02-27",
+   "link": "https://innovationisrael.org.il/kol_kore/usage-vouchers-rnd-research/"
+  },
+  {
+   "title": "קול קורא לשת\"פ עם שותפים ביפן",
+   "date": "2025-10-15",
+   "link": "https://innovationisrael.org.il/kol_kore/israel-nedo-japan/"
+  }
+ ]
+}
