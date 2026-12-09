@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קולות קוראים ברשות החדשנות</title>
+<style>
+  :root { --brand:#2e9e3a; --ink:#1d2b1f; --bg:#f4faf4; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:transparent; font-family:"Assistant","Rubik",Arial,sans-serif; }
+  .bar { display:flex; align-items:stretch; height:48px; border:1px solid var(--brand); border-radius:8px; overflow:hidden; background:var(--bg); }
+  .label { flex:none; display:flex; align-items:center; gap:6px; padding:0 14px; background:var(--brand); color:#fff; font-weight:700; font-size:15px; white-space:nowrap; }
+  .viewport { position:relative; flex:1; overflow:hidden; }
+  .track { position:absolute; top:0; right:0; height:100%; display:flex; align-items:center; white-space:nowrap; animation:scroll var(--dur,40s) linear infinite; }
+  .bar:hover .track, .bar.paused .track, .track:focus-within { animation-play-state:paused; }
+  @keyframes scroll { from { transform:translateX(0); } to { transform:translateX(50%); } }
+  .item { display:inline-flex; align-items:center; gap:8px; padding:0 22px; color:var(--ink); text-decoration:none; font-size:15px; }
+  .item:hover, .item:focus { color:var(--brand); text-decoration:underline; outline:none; }
+  .date { font-size:12px; color:#5b6b5d; }
+  .item::after { content:"•"; color:var(--brand); margin-inline-start:22px; }
+  .btn { flex:none; border:0; background:transparent; color:var(--brand); font-size:16px; width:40px; cursor:pointer; }
+  .btn:focus-visible { outline:2px solid var(--brand); }
+  .all { flex:none; display:flex; align-items:center; padding:0 12px; font-size:13px; color:var(--brand); text-decoration:none; border-inline-start:1px solid #cfe5cf; white-space:nowrap; }
+  @media (max-width:600px){ .label span.long{display:none} .all{display:none} }
+  @media (prefers-reduced-motion:reduce){ .track{ animation:none; position:static; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="bar" id="bar" role="region" aria-label="קולות קוראים אחרונים ברשות החדשנות">
+  <div class="label">קולות קוראים<span class="long">&nbsp;ברשות החדשנות</span></div>
+  <div class="viewport"><div class="track" id="track"></div></div>
+  <button class="btn" id="toggle" type="button" aria-label="עצור גלילה" aria-pressed="false">❚❚</button>
+  <a class="all" href="https://innovationisrael.org.il/kol_kore/" target="_blank" rel="noopener">לכל הקולות הקוראים</a>
+</div>
+<script>
+(async () => {
+  const track = document.getElementById('track');
+  const fmt = d => d ? d.split('-').reverse().join('.') : '';
+  let data;
+  try { data = await (await fetch('calls.json', {cache:'no-cache'})).json(); } catch (e) { data = {items:[]}; }
+  const items = (data.items || []).slice().sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  if (!items.length) {
+    track.innerHTML = '<a class="item" href="https://innovationisrael.org.il/kol_kore/" target="_blank" rel="noopener">לרשימת הקולות הקוראים המעודכנת באתר רשות החדשנות</a>';
+    track.style.animation = 'none'; return;
+  }
+  const html = items.map(i =>
+    `<a class="item" href="${encodeURI(i.link)}" target="_blank" rel="noopener">${i.title.replace(/</g,'&lt;')} <span class="date">${fmt(i.date)}</span></a>`
+  ).join('');
+  track.innerHTML = html + html.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');  // duplicate for seamless loop
+  track.style.setProperty('--dur', Math.max(25, items.length * 7) + 's');
+  const bar = document.getElementById('bar'), btn = document.getElementById('toggle');
+  btn.onclick = () => {
+    const p = bar.classList.toggle('paused');
+    btn.textContent = p ? '▶' : '❚❚';
+    btn.setAttribute('aria-pressed', p); btn.setAttribute('aria-label', p ? 'הפעל גלילה' : 'עצור גלילה');
+  };
+})();
+</script>
+</body>
+</html>
